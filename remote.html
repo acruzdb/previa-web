@@ -285,7 +285,7 @@ if(ROOM){
       // si la petición para entrar se perdió (reconexión), se vuelve a mandar
       if(joining&&lastJoin&&st.players&&!st.players.some(p=>p.id===me)&&st.phase==="lobby"&&(!send.t||Date.now()-send.t>2500)){send.t=Date.now();relay.pub("act",lastJoin)}}});
   // sin respuesta del anfitrión: la sala no existe o se ha cerrado
-  setTimeout(()=>{if(!st&&$("#r-body")){$("#r-body").innerHTML='<div class="st-empty"><div>🔎</div><b>'+_t("No encontramos la sala ")+esc(ROOM)+'</b><p>'+_t("Revisa el código o pide a quien la creó que la vuelva a abrir.")+'</p></div>'}},12000);
+  setTimeout(()=>{if(!st&&$("#r-body")){$("#r-body").innerHTML='<div class="st-empty"><div>🔎</div><b>'+_t("No encontramos la sala ")+esc(ROOM)+'</b><p>'+_t("Revisa el código o pide a quien la creó que la vuelva a abrir.")+'</p><button class="btn primary" onclick="location.reload()">🔄 '+_t("Volver a intentarlo")+'</button></div>'}},20000);
   setInterval(()=>{if(joining&&lastJoin&&st&&st.players&&!st.players.some(p=>p.id===me)&&st.phase==="lobby")relay.pub("act",lastJoin)},3000);
   render();
 }
