@@ -1973,3 +1973,4 @@ html #s-home .topbtns .icon{padding:0!important;letter-spacing:0!important;line-
 .mpick .mp-form .r-avs button.on{border-color:var(--pri);background:none}
 .mpick .mp-form .btn{width:100%}
 .mp-full{margin:6px 0 0}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
